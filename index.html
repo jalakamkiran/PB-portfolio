@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Purbita Biswas — Senior QA Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' height='32' width='32'><circle cx='16' cy='16' r='12' fill='%23748484'/><rect x='10' y='22' width='12' height='3' rx='1.5' fill='%23348e86'/></svg>"/>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f4f6fa 0%, #e9ecf2 100%);
+      --accent: #348e86;
+      --fg: #242c38;
+      --muted: #e5e7eb;
+      --frost: rgba(255,255,255,0.77);
+      --glass: rgba(255,255,255,0.86);
+      --shadow: 0 2px 16px -2px rgba(52,142,134,0.04);
+      --bug-red: #ff6961;
+    }
+    body.dark-mode, .dark-mode {
+      --bg-gradient: linear-gradient(130deg,#192025 0%, #121a1f 100%);
+      --accent: #2ec4b6;
+      --fg: #e3eaf6;
+      --muted: #22303a;
+      --frost: rgba(32,40,44,0.82);
+      --glass: rgba(24,28,36,0.7);
+      --shadow: 0 2px 25px -2px rgba(46,196,182,0.09);
+      --bug-red: #ff9181;
+      background: var(--bg-gradient) !important;
+      color: var(--fg) !important;
+    }
+    body {
+      margin: 0; font-family: 'Inter', 'Roboto', sans-serif; background: var(--bg-gradient); color: var(--fg);
+      min-height: 100vh; overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      pointer-events: none;
+      background-image: 
+        repeating-linear-gradient(0deg, #e5e7eb33 0, #e5e7eb33 1px, transparent 1px, transparent 32px),
+        repeating-linear-gradient(90deg, #e5e7eb33 0, #e5e7eb33 1px, transparent 1px, transparent 32px);
+      z-index: 0;
+      animation: gridAnim 10s linear infinite;
+    }
+    @keyframes gridAnim {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 32px 32px, 32px 32px;}
+    }
+    main { position: relative; z-index: 1;}
+
+    /* Theme toggle button */
+    #theme-toggle {
+      position:fixed;top:18px;right:24px;z-index:101;
+      padding:0.6em 1.3em;border-radius:100px;border:none;
+      background:var(--muted);color:var(--fg);font-weight:600;
+      box-shadow:0 1px 10px #d6dee9;cursor:pointer;transition:background 0.18s;
+    }
+    #theme-toggle:hover {background: var(--accent); color: white;}
+
+    /* Hero Section */
+    .hero {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh; min-height: 600px; text-align: center;
+      position: relative;
+    }
+    .glitch {
+      color: var(--fg); font-size: 2.8rem; font-weight: 700; letter-spacing: 1px;
+      position: relative; display: inline-block;
+      animation: glitch-anim 1s linear both;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0; width: 100%; overflow: hidden;
+      clip-path: inset(0 0 0 0);
+    }
+    .glitch::before {
+      text-shadow: -2px 0 var(--accent); animation: glitchTop 1s linear both;
+    }
+    .glitch::after {
+      text-shadow: 2px 0 var(--bug-red); animation: glitchBottom 1s linear both;
+    }
+    @keyframes glitch-anim {
+      0% { }
+      10% { transform: skewX(-12deg);}
+      20% { transform: skewX(14deg);}
+      30% { transform: skewX(-8deg);}
+      40% { transform: skewX(6deg);}
+      50% { transform: skewX(-4deg);}
+      60% { transform: skewX(4deg);}
+      70% { transform: skewX(-2deg);}
+      80% { transform: skewX(2deg);}
+      100%{ transform: skewX(0deg);}
+    }
+    @keyframes glitchTop {
+      0% { clip-path: inset(0 0 90% 0);}
+      30% { clip-path: inset(0 0 40% 0);}
+      60% { clip-path: inset(0 0 60% 0);}
+      90% { clip-path: inset(0 0 80% 0);}
+      100% { clip-path: inset(0 0 0 0);}
+    }
+    @keyframes glitchBottom {
+      0% { clip-path: inset(90% 0 0 0);}
+      30% { clip-path: inset(60% 0 0 0);}
+      60% { clip-path: inset(40% 0 0 0);}
+      90% { clip-path: inset(20% 0 0 0);}
+      100% { clip-path: inset(0 0 0 0);}
+    }
+
+    .hero-sub {font-size: 1.3rem; margin-top: 1.2rem; color: #4c5562;}
+    body.dark-mode .hero-sub {color: #b5d3c8;}
+    .cta-btn {
+      margin: 2rem auto 0 auto; background: var(--accent); color: white;
+      border: none; padding: 0.85em 2.1em; border-radius: 2em; font-weight: 600;
+      font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow); position: relative;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cta-btn:hover {
+      animation: shake 0.2s linear 1;
+      background: #2e7b78;
+      transform: translateY(-2px);
+    }
+    @keyframes shake {
+      10%, 90% { transform: translateX(-1px);}
+      20%, 80% { transform: translateX(2px);}
+      30%, 50%, 70% { transform: translateX(-4px);}
+      40%, 60% { transform: translateX(4px);}
+    }
+    .hero-links {
+      margin-top: 1.7rem; display: flex; gap: 1.3rem; justify-content: center;
+      font-size: 1.7rem; color: #4c5562;
+    }
+    .hero-links a {
+      text-decoration: none; color: inherit; opacity: 0.87; transition: opacity 0.2s;
+    }
+    .hero-links a:hover {color: var(--accent); opacity: 1;}
+    body.dark-mode .hero-links {color: #79b3b2;}
+
+    /* About Section */
+    .about {
+      max-width: 880px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2.5rem;
+      align-items: center; padding: 4rem 1.6rem;
+    }
+    .about-photo {
+      flex: 1 1 200px; aspect-ratio: 1 / 1; max-width: 235px;
+      background: var(--muted); border-radius: 16px; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; transition: box-shadow 0.3s;
+      overflow: hidden; border: 2px solid #eaeaea;
+    }
+    .about-photo img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 15px;
+    }
+    .about-photo:hover {
+      border: 2px dashed var(--accent); 
+      filter: contrast(1.08);
+      box-shadow: 0 0 0 3px #c1c2c7;
+    }
+    .about-photo:hover::after {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: 15px;
+      border: 3px solid #b7cbe4;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, #eaecf2 0, #eaecf2 3px, transparent 3px, transparent 9px);
+      opacity: 0.5;
+    }
+    .about-details {
+      flex: 2 1 350px; font-size: 1.1rem;
+    }
+    .about-details h2 {margin-top:0; margin-bottom: 0.5rem;}
+    .about-details .note {
+      margin: 0.5rem 0 0.8rem 0; color: #595c67; font-size:0.97rem; display: inline-block;
+      position: relative;
+    }
+    .easter-egg {
+      border-bottom: 1px dashed var(--accent); cursor: pointer;
+      padding: 1px 4px; transition: background 0.2s;
+    }
+    .easter-egg:hover {background: #e8f0ec;}
+    .egg-popup {
+      display: none; position: absolute; left: 0; top: 110%;
+      background: var(--glass); color: var(--fg); border-radius: 8px;
+      border: 1px solid #d3e4e4; padding: 0.7em 1em; box-shadow: 0 3px 12px #648b8a22;
+      font-size: 0.99rem; z-index: 2; width: 215px;
+    }
+    .easter-egg.active + .egg-popup {display: block;}
+
+    /* Skills Section */
+    .skills {
+      max-width: 950px; margin: 0 auto; padding: 3.5rem 1.6rem;
+    }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 2rem; margin-top: 2rem;
+    }
+    .skill-card {
+      background: var(--frost); border-radius: 12px; padding: 2rem 1.1rem;
+      box-shadow: var(--shadow); font-weight: 500;
+      transition: transform 0.18s, box-shadow 0.18s;
+      cursor: pointer; text-align: center; position: relative;
+    }
+    .skill-card:hover {
+      animation: bug-jitter 0.14s linear 1;
+      box-shadow: 0 2px 24px -2px #348e8620;
+      z-index: 2;
+    }
+    @keyframes bug-jitter {
+      10% {transform: translateX(-2px);}
+      30% {transform: translateX(2px);}
+      60% {transform: translateY(3px);}
+      80% {transform: translateX(-1px);}
+      100%{transform: translateX(0);}
+    }
+
+    /* Timeline Section */
+    .timeline {
+      margin: 0 auto; max-width: 900px; padding: 4.2rem 1.6rem 2.4rem 1.6rem;
+      position: relative;
+      background: transparent;
+    }
+    .timeline:before {
+      content: ""; position: absolute;
+      left: 50px; top: 60px; bottom: 60px; width: 3px;
+      background: linear-gradient(180deg,#b2c0d7 0%, #b2cddc82 90%);
+      border-radius: 2px; z-index: 0;
+      box-shadow: 0 0 9px #348e8618;
+    }
+    .timeline-list {position: relative;}
+    .timeline-card {
+      position: relative; background: var(--frost);
+      border-radius: 14px; box-shadow: var(--shadow);
+      padding: 2.3rem 2rem 1.6rem 3.8rem; margin-bottom: 2.8rem;
+      transition: background 0.18s, box-shadow 0.18s;
+      opacity: 0; transform: translateY(30px) scaleY(0.96);
+      animation: fadeInScanline 1s cubic-bezier(.6,.02,.31,1) both;
+    }
+    .timeline-card[data-delay="0"] {animation-delay: 0.24s;}
+    .timeline-card[data-delay="1"] {animation-delay: 0.54s;}
+    .timeline-card[data-delay="2"] {animation-delay: 0.74s;}
+    .timeline-card[data-delay="3"] {animation-delay: 0.94s;}
+    @keyframes fadeInScanline {
+      0% {opacity:0; transform:translateY(30px) scaleY(0.96);}
+      8% {box-shadow: 0 0 0 4px #64cdf6aa;}
+      16% {background:linear-gradient(90deg,#eee 60%, #d7fee7 100%);}
+      24% {box-shadow: 0 0 0 3px #348e8622;}
+      70% {opacity:1;}
+      100%{opacity:1; transform:translateY(0) scaleY(1);}
+    }
+    .card-title {font-weight:700; font-size:1.2rem; margin-bottom:0.4rem;}
+    .card-period {font-size:0.99rem; color: var(--accent);}
+
+    /* Achievements/Certifications Section */
+    .achievements {
+      max-width: 880px; margin: 0 auto; padding: 2.7rem 1.6rem 1.4rem 1.6rem;
+    }
+    .badge-grid {
+      display: flex; flex-wrap: wrap; gap: 1.7rem;
+      margin-top: 1.3rem; justify-content: flex-start;
+    }
+    .badge {
+      background: var(--glass); border: 2px solid #b7cbe4;
+      border-radius: 12px; box-shadow: var(--shadow); padding: 1.1em 2.1em;
+      font-weight:500; margin:0.7em 0; position:relative;display:flex;align-items: center; gap:0.7em;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .badge:hover {border:2px solid var(--accent); box-shadow: 0 1px 16px #d2e4e4;}
+    .badge-icon {
+      width: 32px; height: 32px; border-radius: 8px; background: #d4e8e4;
+      display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.3rem;
+      box-shadow: 0 1px 8px #93bfbf13;
+    }
+    .badge-link {
+      text-decoration: underline; color: var(--accent); font-size: 0.99em; margin-left:1em;
+    }
+
+    /* Projects / Case Studies */
+    .projects {
+      max-width: 880px; margin:0 auto; padding:2.5rem 1.6rem 1.3rem 1.6rem;
+    }
+    .projects-grid {
+      display: flex; flex-wrap: wrap; gap: 1.9rem; margin-top: 1.2rem;
+    }
+    .project-card {
+      background: var(--frost); border-radius:10px; box-shadow: var(--shadow); padding:2rem 1.3rem;
+      min-width:250px; flex: 1 1 250px; position:relative;
+      transition: box-shadow 0.2s;
+    }
+    .project-card:hover {box-shadow:0 1px 16px #90dadb12;}
+
+    /* Contact Section */
+    .contact {
+      background:var(--frost); margin:0; padding:2.7rem 1.6rem 1.4rem 1.6rem;
+      border-radius:10px; max-width:510px; margin:2rem auto;
+      box-shadow: var(--shadow); position:relative; overflow:hidden;
+    }
+    .contact h2 {margin-top:0;}
+    .contact-form {display:flex; flex-direction:column; gap:1.6rem;}
+    .contact-form input, .contact-form textarea {
+      padding:0.8em 1.2em; border-radius:7px; border:1px solid #c9d6e4;
+      font-size:1rem; background:#f7fafd; color:var(--fg);
+      transition: border 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {border:1px solid var(--accent);}
+    .contact-form button {
+      align-self:flex-end; background:var(--accent); color:white;
+      border:none; border-radius:7px; padding:0.8em 2.4em; font-weight:600;
+      font-size:1.07em; letter-spacing:0.01em;cursor:pointer; transition:background 0.2s;
+    }
+    .contact-form button:hover {background:#325d5b;}
+    /* Footer */
+    footer {
+      max-width:900px; margin:0 auto; padding:2.4rem 1.3rem 2.2rem 1.3rem;
+      color:#60768a; font-size:0.96em; display:flex;justify-content:space-between;align-items:center;opacity:0.8;
+      border-top:1px solid #e5e7eb33; position:relative;
+    }
+    .footer-links {display: flex; gap: 1.1rem;}
+    .footer-links a {color: inherit; text-decoration: none; transition: color 0.18s;}
+    .footer-links a:hover {color: var(--accent);}
+    .bug-icon {
+      display: inline-block; vertical-align: middle; margin-left: 0.8em;
+      font-size: 1.21em; cursor: pointer; position: relative; transition: transform 0.3s;
+    }
+    .bug-icon:hover {animation: crawlBug 2s linear 1;}
+    @keyframes crawlBug {
+      0% {transform: translateX(0);}
+      15% {transform: translateX(8px) rotate(8deg);}
+      30% {transform: translateX(16px) rotate(-10deg);}
+      45% {transform: translateX(24px) rotate(12deg);}
+      60% {transform: translateX(12px) rotate(-6deg);}
+      75% {transform: translateX(22px);}
+      100%{transform: translateX(0);}
+    }
+
+    /* Responsive */
+    @media (max-width: 950px) {
+      .about, .skills, .timeline, .achievements, .projects {max-width: 99vw;}
+    }
+    @media (max-width: 600px) {
+      .about {flex-direction: column; gap: 1.2rem;}
+      .about-photo {margin-bottom: 1.2rem;}
+      .about-details {min-width:0;}
+      .timeline-card {padding:1.3rem 1rem 1rem 2.5rem;}
+      .skills-grid {gap: 1.1rem;}
+      .badge-grid, .projects-grid {flex-direction:column;}
+      footer {flex-direction:column;align-items:flex-start;font-size:0.98em;}
+    }
+    @media (min-resolution: 2dppx) {
+      .timeline-card, .badge, .contact {backdrop-filter: blur(4px);}
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" aria-label="Toggle theme">🌗 Dark Mode</button>
+  <main>
+    <!-- Loading Spinner (intentional 'bug' double spin) -->
+    <div id="loading-spinner" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:999;background:var(--bg-gradient);display:flex;justify-content:center;align-items:center;">
+      <svg width="62" height="62" viewBox="0 0 62 62">
+        <circle cx="31" cy="31" r="24" fill="#e6f0f7" stroke="#b7cbe4" stroke-width="6"/>
+        <circle cx="31" cy="31" r="18" fill="none" stroke="#348e86" stroke-width="4" stroke-dasharray="56 6" stroke-dashoffset="0"/>
+      </svg>
+    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1 class="glitch" data-text="Purbita Biswas — Senior QA Engineer">Purbita Biswas — Senior QA Engineer</h1>
+      <div class="hero-sub">
+        Delivering zero-critical-defect releases across mobile, web, and API platforms.
+      </div>
+      <button class="cta-btn" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">Inspect My Work</button>
+      <div class="hero-links">
+        <a href="mailto:purbitabiswas52@gmail.com" aria-label="Email"><span title="Email">&#9993;</span></a>
+        <a href="https://linkedin.com/in/purbitabiswas" target="_blank" aria-label="LinkedIn"><span title="LinkedIn">&#128100;</span></a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="about-photo">
+        <img src="https://api.dicebear.com/7.x/initials/svg?seed=Purbita%20Biswas&backgroundColor=f4f6fa,e9ecf2" alt="Purbita Biswas profile"/>
+      </div>
+      <div class="about-details">
+        <h2>About</h2>
+        <p>
+        Senior QA Engineer with 6+ years in fintech. Proven leader in scaling automation from 0% to 80%, reducing regression cycles by 65%, and mentoring high-performing QA teams. Skilled across mobile, web, API testing, and performance optimization.
+        </p>
+        <span class="note"><span class="easter-egg" tabindex="0">Easter Egg</span>
+          <span class="egg-popup">Yes, I love breaking things (intentionally).</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">Functional Testing</div>
+        <div class="skill-card">Regression Testing</div>
+        <div class="skill-card">GUI Testing</div>
+        <div class="skill-card">Smoke &amp; Sanity</div>
+        <div class="skill-card">Load Testing</div>
+        <div class="skill-card">API Testing</div>
+        <div class="skill-card">Cross-Platform</div>
+        <div class="skill-card">UAT</div>
+        <div class="skill-card">Exploratory</div>
+        <div class="skill-card">Selenium</div>
+        <div class="skill-card">TestSigma</div>
+        <div class="skill-card">Appium</div>
+        <div class="skill-card">Postman</div>
+        <div class="skill-card">JMeter</div>
+        <div class="skill-card">TestRail</div>
+        <div class="skill-card">JIRA</div>
+        <div class="skill-card">Python (automation)</div>
+        <div class="skill-card">AWS CloudWatch</div>
+        <div class="skill-card">S3</div>
+        <div class="skill-card">Play Store Deployment</div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="timeline" id="work">
+      <h2>Experience</h2>
+      <div class="timeline-list">
+        <div class="timeline-card" data-delay="0">
+          <div class="card-title">Credit Saison India — Senior QA Engineer</div>
+          <div class="card-period">Nov 2024 – Present</div>
+          <ul>
+            <li>Led QA for loan apps across Android, iOS, and web, defining strategy and ensuring zero critical production defects.</li>
+            <li>Integrated automated regression suite into CI/CD (cut release verification time from 6h to 1.5h, improving release quality).</li>
+            <li>Directed partner integration testing (INDmoney, Airtel, Bajaj; cut onboarding time by 20% through early defect detection).</li>
+          </ul>
+        </div>
+        <div class="timeline-card" data-delay="1">
+          <div class="card-title">Credit Saison India — QA Engineer II</div>
+          <div class="card-period">Apr 2023 – Nov 2024</div>
+          <ul>
+            <li>Automated CLP loan flows in TestSigma, cutting regression effort by 65% and cycle time by 15%.</li>
+            <li>Conducted load/performance testing (JMeter) on withdrawal &amp; servicing APIs; resolved race conditions/prevented duplicate disbursals.</li>
+            <li>Led KYC feature testing (Aadhaar, selfie capture, e-sign), reducing KYC failure rates by 10%.</li>
+          </ul>
+        </div>
+        <div class="timeline-card" data-delay="2">
+          <div class="card-title">Digi-Prex — Test Analyst</div>
+          <div class="card-period">Mar 2021 – Mar 2022</div>
+          <ul>
+            <li>Delivered 100% on-time builds with zero critical defects.</li>
+            <li>Scaled automation coverage from 0% to 80% using Selenium &amp; Appium, cutting manual regression time by 60%.</li>
+          </ul>
+        </div>
+        <div class="timeline-card" data-delay="3">
+          <div class="card-title">TextMercato — Manual Tester</div>
+          <div class="card-period">Dec 2018 – Nov 2020</div>
+          <ul>
+            <li>Led functional, API, and load testing for enterprise clients (Amazon, Myntra, Nykaa, Flipkart).</li>
+            <li>Increased TestRail coverage by 40%; cut UAT issues by 25%.</li>
+            <li>Spearheaded sprints as SCRUM Master, accelerating delivery by 20%.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Certifications -->
+    <section class="achievements">
+      <h2>Achievements &amp; Certifications</h2>
+      <div class="badge-grid">
+        <div class="badge">
+          <span class="badge-icon">&#x1F3C6;</span>
+          Employee of the Month – Credit Saison India (June 2021)
+        </div>
+        <div class="badge">
+          <span class="badge-icon">&#128187;</span>
+          JMeter Phase 1 Certification
+          <a class="badge-link" href="https://example.com/jmeter-cert" target="_blank">See Certificate</a>
+        </div>
+        <div class="badge">
+          <span class="badge-icon">&#128209;</span>
+          TestDome Advanced QA Assessment
+          <a class="badge-link" href="https://example.com/testdome-assessment" target="_blank">See Assessment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Case Studies -->
+    <section class="projects">
+      <h2>Case Studies</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <b>Credit Saison India: Partner Defect Reduction</b>
+          <p>Reduced onboarding defects by <b>20%</b> via early partner integration testing (INDmoney, Airtel, Bajaj), enabling faster launch cycles.</p>
+        </div>
+        <div class="project-card">
+          <b>Digi-Prex: Automation Scaling</b>
+          <p>Scaled automation coverage from <b>0% to 80%</b> using Selenium and Appium; cut manual regression cycles by <b>60%</b> and enabled parallel test runs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Random QA Challenge Section -->
+    <div id="qa-challenge" style="max-width:760px;margin:45px auto 0 auto;padding:2.1em 1.3em 1.5em 1.3em;background:var(--glass);border-radius:12px;box-shadow:var(--shadow);color:var(--fg);font-size:1.08em;text-align:center;display:none;position:relative;">
+      <b>QA Challenge:</b> <span id="challenge-text"></span>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <form class="contact-form">
+        <input type="text" name="name" placeholder="Your Name" autocomplete="off" required/>
+        <input type="email" name="email" placeholder="Your Email" autocomplete="off" required/>
+        <textarea name="message" rows="3" placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span>
+        &copy; 2025 Purbita Biswas<br>
+        <div class="footer-links">
+          <a href="mailto:purbitabiswas52@gmail.com" aria-label="Email">Email</a>
+          <a href="https://linkedin.com/in/purbitabiswas" target="_blank" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+      </span>
+      <span class="bug-icon" title="A bug appears!">&#128027;</span>
+    </footer>
+  </main>
+
+  <!-- Animations, Theme Toggle, Challenge Generator Scripts -->
+  <script>
+    // Double-spin loading spinner 'bug'
+    let spinCount = 0;
+    function startSpinner() {
+      let spinner = document.getElementById("loading-spinner");
+      let circle = spinner.querySelector("svg circle[stroke='#348e86']");
+      let angle = 0;
+      function animateSpin() {
+        if (spinCount < 2) {
+          angle += 8;
+          circle.setAttribute("stroke-dashoffset", angle % 360);
+          if (angle >= 360) { spinCount += 1; }
+          requestAnimationFrame(animateSpin);
+        } else {
+          spinner.style.display = "none";
+        }
+      }
+      animateSpin();
+    }
+    window.addEventListener('DOMContentLoaded', startSpinner);
+
+    // Theme toggle with localStorage persistence
+    const toggleBtn = document.getElementById('theme-toggle');
+    const setTheme = (mode) => {
+      document.body.classList.toggle('dark-mode', mode === 'dark');
+      toggleBtn.textContent = mode === 'dark' ? '🌖 Light Mode' : '🌗 Dark Mode';
+      localStorage.setItem('theme', mode);
+    };
+    toggleBtn.onclick = () => {
+      setTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
+    };
+    window.onload = () => {
+      const theme = localStorage.getItem('theme') || 'light';
+      setTheme(theme);
+    };
+
+    // Easter-egg fun note
+    document.querySelector('.easter-egg').addEventListener('click', function () {
+      this.classList.toggle('active');
+    });
+
+    // Soft fade-in for sections
+    document.querySelectorAll('section').forEach(sec => {
+      sec.style.opacity = 0;
+      sec.style.transform = "translateY(22px)";
+    });
+    window.addEventListener('load', () => {
+      let secs = document.querySelectorAll('section');
+      secs.forEach((sec,i) => {
+        setTimeout(()=>{
+          sec.style.opacity = 1;
+          sec.style.transform = "translateY(0)";
+        }, 600 + i*180);
+      });
+    });
+
+    // Random QA Challenge Generator
+    const challenges = [
+      "Find one intentional UI bug on this page and describe it.",
+      "Can you spot a color, alignment, or animation that doesn't feel 'polished'? Where?",
+      "Look for an icon that's not perfectly lined up—describe the imperfection.",
+      "Is there a text, button, or border with a pixel out of place?",
+      "Find a hover effect that jitters more than expected. Which element?",
+      "Which section has a playful visual bug not mentioned in the site copy?",
+      "Challenge: Which animation looks delightfully imperfect?",
+      "Identify a micro-animation 'glitch'—describe what it does.",
+      "Where is the glassmorphism effect deliberately inconsistent?",
+      "Find a button or card that reacts in an unexpected, bug-inspired way."
+    ];
+    window.addEventListener('scroll', () => {
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 80) {
+        const qaDiv = document.getElementById('qa-challenge');
+        const challenge = challenges[Math.floor(Math.random() * challenges.length)];
+        document.getElementById('challenge-text').textContent = challenge;
+        qaDiv.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
